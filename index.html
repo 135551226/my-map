@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- 1.导入ol依赖 -->
+    <link rel="stylesheet" href="https://lib.baomitu.com/ol3/4.6.5/ol.css">
+    <script src="https://lib.baomitu.com/ol3/4.6.5/ol.js"></script>
+    <style>
+        
+.ol-zoomslider {
+    top: 7.5em;
+}
+    </style>
+</head>
+
+<body>
+    <!-- 2.设置地图的挂载点 -->
+    <div id="map">
+
+    </div>
+
+    <script>
+        <!-- 3.初始化一个高德地图 -->
+        const gaode = new ol.layer.Tile({
+            title: "高德地图",
+            source: new ol.source.XYZ({
+                url: 'https://wprd0{1-4}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scl=1&style=7&x={x}&y={y}&z={z}',
+                wrapX: false
+            })
+        });
+        //4.初始化openlayer地图
+        const map = new ol.Map({
+            // 初始化的地图设置到id为map的DOM元素上
+            target: "map",
+            // 设置图层
+            layers: [gaode],
+            // 设置视图
+            view: new ol.View({
+                center: [108.26695, 22.68827],
+                // 设置地图放大级别，参数越大地图放大级别越大
+                zoom: 18,
+                projection: "EPSG:4326"
+            })
+        })
+        // 视图跳转控件
+        const ZoomToExtent=new ol.control.ZoomToExtent({
+            extent:[108.25695, 22.67827, 108.27695, 22.69827]
+        })
+        map.addControl(ZoomToExtent)
+        // 放大缩小控件
+        const zoomslider=new ol.control.ZoomSlider();
+        map.addControl(zoomslider)
+        // 全屏控件
+        const fullScreen=new ol.control.FullScreen();
+        map.addControl(fullScreen);
+    </script>
+</body>
+
+</html>
